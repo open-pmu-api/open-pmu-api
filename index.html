@@ -149,6 +149,105 @@
             border: 1px solid var(--border);
         }
 
+        .playground-card {
+            margin-top: 2.5rem;
+            padding: 1.5rem !important;
+        }
+
+        .playground-controls {
+            display: grid;
+            grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) auto;
+            align-items: end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .playground-field {
+            display: block;
+            min-width: 0;
+        }
+
+        .playground-field select,
+        .playground-field input {
+            display: block;
+            width: 100%;
+            min-height: 2.75rem;
+            margin-top: 0.5rem;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .playground-fetch {
+            min-height: 2.75rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.375rem;
+            background: var(--primary);
+            color: var(--button-text);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .playground-fetch:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+
+        .playground-request {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            background: var(--bg-secondary);
+        }
+
+        .playground-output {
+            max-height: 20rem;
+            min-height: 8rem;
+            overflow: hidden;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            background: var(--bg-secondary);
+            white-space: pre;
+            overflow-wrap: normal;
+        }
+
+        .playground-output.is-expanded {
+            max-height: none;
+            overflow: auto;
+        }
+
+        .playground-toggle {
+            margin-top: 0.75rem;
+            padding: 0.375rem 0;
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .playground-card {
+                padding: 1rem !important;
+            }
+
+            .playground-controls {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1rem;
+            }
+
+            .playground-fetch {
+                width: 100%;
+            }
+
+            .playground-request,
+            .playground-output {
+                padding: 0.75rem;
+            }
+        }
+
         .section-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -327,7 +426,7 @@
                 hippodrome
                 peut renvoyer plusieurs courses.</p>
 
-            <section id="api-playground" class="section-card mt-10" aria-labelledby="playground-title">
+            <section id="api-playground" class="section-card playground-card" aria-labelledby="playground-title">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <p class="text-sm font-semibold uppercase tracking-[0.16em]" style="color: var(--primary);">Test en direct</p>
@@ -336,18 +435,18 @@
                     </div>
                     <span class="rounded px-2.5 py-1 font-mono text-xs" style="background: var(--bg-secondary); color: var(--text-secondary);">GET</span>
                 </div>
-                <div class="mt-6 grid gap-4 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)_auto] sm:items-end">
-                    <label class="block text-sm font-medium" style="color: var(--text);">Paramètre
-                        <select id="playground-param" class="mt-2 block min-h-11 w-full rounded-md border px-3 py-2" style="background: var(--surface); border-color: var(--border); color: var(--text);">
+                <div class="playground-controls">
+                    <label class="playground-field text-sm font-medium" style="color: var(--text);">Paramètre
+                        <select id="playground-param" >
                             <option value="date">date</option><option value="hippo">hippo</option><option value="prix">prix</option>
                         </select>
                     </label>
-                    <label class="block text-sm font-medium" style="color: var(--text);">Valeur
+                    <label class="playground-field text-sm font-medium" style="color: var(--text);">Valeur
                         <input id="playground-value" class="mt-2 block min-h-11 w-full rounded-md border px-3 py-2" style="background: var(--surface); border-color: var(--border); color: var(--text);" type="date" value="2026-10-31" required>
                     </label>
-                    <button id="playground-fetch" type="button" class="min-h-11 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors" style="background: var(--primary); color: var(--button-text);">Fetch</button>
+                    <button id="playground-fetch" type="button" class="playground-fetch">Fetch</button>
                 </div>
-                <div class="mt-4 rounded-md border p-3 sm:p-4" style="border-color: var(--border); background: var(--bg-secondary);">
+                <div class="playground-request">
                     <p class="mb-2 text-xs font-medium uppercase tracking-wide" style="color: var(--text-secondary);">Requête générée</p>
                     <code id="playground-url" class="block break-all font-mono text-sm leading-6" style="color: var(--primary);">https://open-pmu-api.vercel.app/api/arrivees?date=10%2F31%2F2026</code>
                 </div>
@@ -356,7 +455,8 @@
                         <span class="text-sm font-medium" style="color: var(--text);">Résultat</span>
                         <span id="playground-status" class="text-xs" style="color: var(--text-secondary);" role="status" aria-live="polite">En attente d’une requête.</span>
                     </div>
-                    <pre class="code-block max-h-[32rem] min-h-32 overflow-auto rounded-md p-4 text-xs leading-6" style="color: var(--text-secondary);"><code id="playground-result">Le résultat JSON apparaîtra ici.</code></pre>
+                    <pre id="playground-output" class="playground-output text-xs leading-6" style="color: var(--text-secondary);"><code id="playground-result">Le résultat JSON apparaîtra ici.</code></pre>
+                    <button id="playground-toggle" class="playground-toggle" type="button" aria-expanded="false" hidden>Afficher toute la réponse</button>
                 </div>
             </section>
 
@@ -593,7 +693,9 @@
             const fetchButton = document.getElementById("playground-fetch");
             const resultOutput = document.getElementById("playground-result");
             const statusOutput = document.getElementById("playground-status");
-            if (!parameter || !value || !urlOutput || !fetchButton || !resultOutput || !statusOutput) return;
+            const outputContainer = document.getElementById("playground-output");
+            const toggleButton = document.getElementById("playground-toggle");
+            if (!parameter || !value || !urlOutput || !fetchButton || !resultOutput || !statusOutput || !outputContainer || !toggleButton) return;
 
             function getParameterValue() {
                 if (parameter.value === "date" && value.value) {
@@ -609,6 +711,20 @@
                 if (currentValue) params.set(parameter.value, currentValue);
                 urlOutput.textContent = endpoint + (params.size ? "?" + params.toString() : "");
             }
+
+            function updateOutputToggle() {
+                const shouldCollapse = resultOutput.textContent.length > 1200;
+                toggleButton.hidden = !shouldCollapse;
+                outputContainer.classList.remove("is-expanded");
+                toggleButton.textContent = "Afficher toute la réponse";
+                toggleButton.setAttribute("aria-expanded", "false");
+            }
+
+            toggleButton.addEventListener("click", () => {
+                const expanded = outputContainer.classList.toggle("is-expanded");
+                toggleButton.textContent = expanded ? "Réduire la réponse" : "Afficher toute la réponse";
+                toggleButton.setAttribute("aria-expanded", String(expanded));
+            });
 
             parameter.addEventListener("change", () => {
                 const isDate = parameter.value === "date";
@@ -629,6 +745,7 @@
                 fetchButton.textContent = "Chargement…";
                 statusOutput.textContent = "Requête en cours…";
                 resultOutput.textContent = "Chargement de la réponse…";
+                updateOutputToggle();
                 try {
                     const response = await fetch(urlOutput.textContent, { headers: { "Accept": "application/json" } });
                     const raw = await response.text();
@@ -636,9 +753,11 @@
                     try { data = JSON.parse(raw); } catch { data = raw; }
                     resultOutput.textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
                     statusOutput.textContent = "HTTP " + response.status + (response.ok ? " · Succès" : " · Erreur");
+                    updateOutputToggle();
                 } catch (error) {
                     resultOutput.textContent = error instanceof Error ? error.message : String(error);
                     statusOutput.textContent = "Échec de la requête. Vérifiez la connexion ou l’accès CORS de l’API.";
+                    updateOutputToggle();
                 } finally {
                     fetchButton.disabled = false;
                     fetchButton.textContent = "Fetch";
