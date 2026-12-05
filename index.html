@@ -327,6 +327,39 @@
                 hippodrome
                 peut renvoyer plusieurs courses.</p>
 
+            <section id="api-playground" class="section-card mt-10" aria-labelledby="playground-title">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-semibold uppercase tracking-[0.16em]" style="color: var(--primary);">Test en direct</p>
+                        <h3 id="playground-title" class="mt-2 text-xl font-semibold" style="color: var(--text);">Simulateur de requête API</h3>
+                        <p class="mt-2 text-sm leading-6" style="color: var(--text-secondary);">Choisissez un filtre, renseignez sa valeur et exécutez directement une requête sur l’API publique.</p>
+                    </div>
+                    <span class="rounded px-2.5 py-1 font-mono text-xs" style="background: var(--bg-secondary); color: var(--text-secondary);">GET</span>
+                </div>
+                <div class="mt-6 grid gap-4 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)_auto] sm:items-end">
+                    <label class="block text-sm font-medium" style="color: var(--text);">Paramètre
+                        <select id="playground-param" class="mt-2 block min-h-11 w-full rounded-md border px-3 py-2" style="background: var(--surface); border-color: var(--border); color: var(--text);">
+                            <option value="date">date</option><option value="hippo">hippo</option><option value="prix">prix</option>
+                        </select>
+                    </label>
+                    <label class="block text-sm font-medium" style="color: var(--text);">Valeur
+                        <input id="playground-value" class="mt-2 block min-h-11 w-full rounded-md border px-3 py-2" style="background: var(--surface); border-color: var(--border); color: var(--text);" type="date" value="2026-10-31" required>
+                    </label>
+                    <button id="playground-fetch" type="button" class="min-h-11 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors" style="background: var(--primary); color: var(--button-text);">Fetch</button>
+                </div>
+                <div class="mt-4 rounded-md border p-3 sm:p-4" style="border-color: var(--border); background: var(--bg-secondary);">
+                    <p class="mb-2 text-xs font-medium uppercase tracking-wide" style="color: var(--text-secondary);">Requête générée</p>
+                    <code id="playground-url" class="block break-all font-mono text-sm leading-6" style="color: var(--primary);">https://open-pmu-api.vercel.app/api/arrivees?date=10%2F31%2F2026</code>
+                </div>
+                <div class="mt-5">
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-sm font-medium" style="color: var(--text);">Résultat</span>
+                        <span id="playground-status" class="text-xs" style="color: var(--text-secondary);" role="status" aria-live="polite">En attente d’une requête.</span>
+                    </div>
+                    <pre class="code-block max-h-[32rem] min-h-32 overflow-auto rounded-md p-4 text-xs leading-6" style="color: var(--text-secondary);"><code id="playground-result">Le résultat JSON apparaîtra ici.</code></pre>
+                </div>
+            </section>
+
             <h3 class="mt-10 text-lg font-semibold" style="color: var(--text);">Exemples de requêtes</h3>
             <div class="mt-4 space-y-3">
                 <div class="code-block flex items-center justify-between gap-4 rounded-md p-4">
@@ -552,6 +585,68 @@
     </a>
 
     <script>
+        (() => {
+            const endpoint = "https://open-pmu-api.vercel.app/api/arrivees";
+            const parameter = document.getElementById("playground-param");
+            const value = document.getElementById("playground-value");
+            const urlOutput = document.getElementById("playground-url");
+            const fetchButton = document.getElementById("playground-fetch");
+            const resultOutput = document.getElementById("playground-result");
+            const statusOutput = document.getElementById("playground-status");
+            if (!parameter || !value || !urlOutput || !fetchButton || !resultOutput || !statusOutput) return;
+
+            function getParameterValue() {
+                if (parameter.value === "date" && value.value) {
+                    const [year, month, day] = value.value.split("-");
+                    return month + "/" + day + "/" + year;
+                }
+                return value.value.trim();
+            }
+
+            function updatePreview() {
+                const params = new URLSearchParams();
+                const currentValue = getParameterValue();
+                if (currentValue) params.set(parameter.value, currentValue);
+                urlOutput.textContent = endpoint + (params.size ? "?" + params.toString() : "");
+            }
+
+            parameter.addEventListener("change", () => {
+                const isDate = parameter.value === "date";
+                value.type = isDate ? "date" : "text";
+                value.value = isDate ? "2026-10-31" : "";
+                value.placeholder = parameter.value === "hippo" ? "Ex. : Deauville" : "Ex. : PRIX DE LA CHAMBRE DU DUC";
+                updatePreview();
+            });
+            value.addEventListener("input", updatePreview);
+
+            fetchButton.addEventListener("click", async () => {
+                if (!getParameterValue()) {
+                    statusOutput.textContent = "Renseignez une valeur avant de lancer la requête.";
+                    value.focus();
+                    return;
+                }
+                fetchButton.disabled = true;
+                fetchButton.textContent = "Chargement…";
+                statusOutput.textContent = "Requête en cours…";
+                resultOutput.textContent = "Chargement de la réponse…";
+                try {
+                    const response = await fetch(urlOutput.textContent, { headers: { "Accept": "application/json" } });
+                    const raw = await response.text();
+                    let data;
+                    try { data = JSON.parse(raw); } catch { data = raw; }
+                    resultOutput.textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+                    statusOutput.textContent = "HTTP " + response.status + (response.ok ? " · Succès" : " · Erreur");
+                } catch (error) {
+                    resultOutput.textContent = error instanceof Error ? error.message : String(error);
+                    statusOutput.textContent = "Échec de la requête. Vérifiez la connexion ou l’accès CORS de l’API.";
+                } finally {
+                    fetchButton.disabled = false;
+                    fetchButton.textContent = "Fetch";
+                }
+            });
+            updatePreview();
+        })();
+
         document.querySelectorAll("[data-copy]").forEach((button) => {
             button.addEventListener("click", async () => {
                 const text = document.getElementById(button.dataset.copy)?.textContent;
