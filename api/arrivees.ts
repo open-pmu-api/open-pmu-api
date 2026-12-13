@@ -18,8 +18,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
 	try {
 		const { prix, hippo, date } = req.query;
-		const requestedLimit = typeof req.query.limit === 'string' ? Number(req.query.limit) : NaN;
-		const limit = Number.isInteger(requestedLimit) && requestedLimit > 0
+		const rawLimit = req.query.limit;
+		const requestedLimit = typeof rawLimit === 'string' && /^\d+$/.test(rawLimit)
+			? Number(rawLimit)
+			: NaN;
+		const limit = Number.isSafeInteger(requestedLimit) && requestedLimit > 0
 			? Math.min(requestedLimit, 100)
 			: 50;
 
