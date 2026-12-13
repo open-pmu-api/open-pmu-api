@@ -440,12 +440,12 @@ function calculateRaceStatistics(race: Race) {
 	};
 }
 
-export default async function getData({ prix, hippo, date }: GetDataParams): Promise<GetDataResult> {
+export default async function getData({ prix, hippo, date, limit = 50 }: GetDataParams): Promise<GetDataResult> {
 	try {
 		let key: string | null = null;
 		let value: string | null = null;
 		let operator: 'LIKE' | '=' = 'LIKE';
-		const params: Record<string, string> = {};
+		const params: Record<string, string> = { limit: String(Math.min(Math.max(Math.floor(limit), 1), 100)) };
 
 		if (prix) {
 			key = 'races.prix';
@@ -482,6 +482,7 @@ export default async function getData({ prix, hippo, date }: GetDataParams): Pro
 		}
 
 		const paramValue = operator === 'LIKE' ? `%${value}%` : value;
+		const resultLimit = Number(params.limit);
 
 		const result = await db.query(
 			`
@@ -490,7 +491,7 @@ export default async function getData({ prix, hippo, date }: GetDataParams): Pro
 				FROM races
 				WHERE ${key} ${operator} $1
 				ORDER BY date DESC, heure_depart ASC
-				LIMIT 100
+				LIMIT $2
 			)
 			SELECT
 				races.id,
@@ -532,7 +533,7 @@ export default async function getData({ prix, hippo, date }: GetDataParams): Pro
 			LEFT JOIN race_results ON race_results.race_id = races.id
 			ORDER BY races.date DESC, races.heure_depart ASC, race_results.numero ASC
 			`,
-			[paramValue]
+			[paramValue, resultLimit]
 		);
 
 		const races: Record<string, Race> = {};
