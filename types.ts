@@ -2,6 +2,7 @@ export interface GetDataParams {
 	prix?: string;
 	hippo?: string;
 	date?: string;
+	limit?: number;
 	type?: string;
 }
 
