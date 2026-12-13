@@ -354,7 +354,7 @@
                 </div>
                 <div class="code-block flex items-start justify-between gap-3 rounded-md p-4">
                     <code id="hero-request"
-                        class="break-all font-mono text-sm leading-6" style="color: var(--primary);">https://open-pmu-api.vercel.app/api/arrivees?hippo=Deauville</code>
+                        class="break-all font-mono text-sm leading-6" style="color: var(--primary);">https://open-pmu-api.vercel.app/api/arrivees?hippo=Deauville&amp;limit=50</code>
                     <button type="button" data-copy="hero-request"
                         class="shrink-0 text-xs transition-colors"
                         style="color: var(--text-secondary);"
@@ -363,7 +363,8 @@
                 <pre class="code-block mt-3 overflow-x-auto rounded-md p-4 text-xs leading-6" style="color: var(--text-secondary);"><code>{
   "error": false,
   "params": {
-    "date": "10/31/2026"
+    "date": "10/31/2026",
+    "limit": "50"
   },
   "total": 1,
   "message": [
@@ -387,7 +388,7 @@
                     des
                     courses</h2>
                 <p class="mt-4 leading-7" style="color: var(--text-secondary);">
-                    Envoyez une requête GET avec un seul filtre. L’endpoint disponible est
+                    Envoyez une requête GET avec un seul filtre (`date`, `hippo` ou `prix`). Le paramètre facultatif `limit` contrôle le nombre maximal de courses renvoyées. L’endpoint disponible est
                     <code class="rounded px-1.5 py-1 font-mono text-sm" style="background: var(--bg-secondary); color: var(--text);">/api/arrivees</code>.
                     Les résultats sont renvoyés au format JSON.
                 </p>
@@ -419,12 +420,15 @@
                             <td class="px-4 py-3" style="color: var(--text-secondary);">Nom du prix</td>
                             <td class="px-4 py-3 font-mono" style="color: var(--text);">PRIX DE LA CHAMBRE DU DUC</td>
                         </tr>
+                        <tr>
+                            <th scope="row" class="px-4 py-3 font-mono font-medium" style="color: var(--primary);">limit</th>
+                            <td class="px-4 py-3" style="color: var(--text-secondary);">Nombre maximal de courses renvoyées (minimum : 1, défaut : 50, maximum : 100)</td>
+                            <td class="px-4 py-3 font-mono" style="color: var(--text);">50</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="mt-3 text-sm" style="color: var(--text-secondary);">Utilisez un seul filtre par requête. La recherche par prix ou
-                hippodrome
-                peut renvoyer plusieurs courses.</p>
+            <p class="mt-3 text-sm" style="color: var(--text-secondary);">Utilisez un seul filtre principal (`date`, `hippo` ou `prix`). Ajoutez `&amp;limit=25` pour ajuster le nombre de courses renvoyées. La valeur par défaut est 50 ; les valeurs sont limitées à l’intervalle 1–100.</p>
 
             <section id="api-playground" class="section-card playground-card" aria-labelledby="playground-title">
                 <div class="flex flex-wrap items-start justify-between gap-3">
@@ -443,6 +447,9 @@
                     </label>
                     <label class="playground-field text-sm font-medium" style="color: var(--text);">Valeur
                         <input id="playground-value" type="date" value="2026-10-31" required>
+                    </label>
+                    <label class="playground-field text-sm font-medium" style="color: var(--text);">Limite (1–100)
+                        <input id="playground-limit" type="number" min="1" max="100" step="1" value="50">
                     </label>
                     <button id="playground-fetch" type="button" class="playground-fetch">Fetch</button>
                 </div>
@@ -464,7 +471,7 @@
             <div class="mt-4 space-y-3">
                 <div class="code-block flex items-center justify-between gap-4 rounded-md p-4">
                     <code id="request-date"
-                        class="break-all font-mono text-sm" style="color: var(--primary);">GET "https://open-pmu-api.vercel.app/api/arrivees?date=10%2F31%2F2026"</code>
+                        class="break-all font-mono text-sm" style="color: var(--primary);">GET "https://open-pmu-api.vercel.app/api/arrivees?date=10%2F31%2F2026&amp;limit=50"</code>
                     <button type="button" data-copy="request-date"
                         class="shrink-0 text-xs"
                         style="color: var(--text-secondary);"
@@ -472,7 +479,7 @@
                 </div>
                 <div class="code-block flex items-center justify-between gap-4 rounded-md p-4">
                     <code id="request-hippo"
-                        class="break-all font-mono text-sm" style="color: var(--primary);">GET "https://open-pmu-api.vercel.app/api/arrivees?hippo=Chantilly"</code>
+                        class="break-all font-mono text-sm" style="color: var(--primary);">GET "https://open-pmu-api.vercel.app/api/arrivees?hippo=Chantilly&amp;limit=50"</code>
                     <button type="button" data-copy="request-hippo"
                         class="shrink-0 text-xs"
                         style="color: var(--text-secondary);"
@@ -480,7 +487,7 @@
                 </div>
                 <div class="code-block flex items-center justify-between gap-4 rounded-md p-4">
                     <code id="request-prix"
-                        class="break-all font-mono text-sm" style="color: var(--primary);">GET "https://open-pmu-api.vercel.app/api/arrivees?prix=PRIX%20DE%20LA%20CHAMBRE%20DU%20DUC"</code>
+                        class="break-all font-mono text-sm" style="color: var(--primary);">GET "https://open-pmu-api.vercel.app/api/arrivees?prix=PRIX%20DE%20LA%20CHAMBRE%20DU%20DUC&amp;limit=50"</code>
                     <button type="button" data-copy="request-prix"
                         class="shrink-0 text-xs"
                         style="color: var(--text-secondary);"
@@ -654,9 +661,7 @@
         <section class="border-t py-12" style="border-color: var(--border);" aria-labelledby="limits-title">
             <h2 id="limits-title" class="text-lg font-semibold" style="color: var(--text);">Disponibilité et utilisation responsable</h2>
             <p class="mt-3 max-w-3xl text-sm leading-6" style="color: var(--text-secondary);">
-                Cet endpoint public est accessible sans clé API pour les requêtes simples. Aucune limite de débit,
-                garantie de
-                disponibilité ou pagination n’est publiée ; la disponibilité et la taille des réponses peuvent varier.
+                Cet endpoint public est accessible sans clé API pour les requêtes simples. Aucune limite de débit ou garantie de disponibilité n’est publiée ; chaque requête renvoie au maximum 100 courses (50 par défaut) ; la disponibilité et la taille des réponses peuvent varier.
                 Pour
                 un usage régulier ou en volume, demandez l’accès à la base plutôt que de répéter des requêtes larges.
             </p>
@@ -691,11 +696,12 @@
             const value = document.getElementById("playground-value");
             const urlOutput = document.getElementById("playground-url");
             const fetchButton = document.getElementById("playground-fetch");
+            const limitInput = document.getElementById("playground-limit");
             const resultOutput = document.getElementById("playground-result");
             const statusOutput = document.getElementById("playground-status");
             const outputContainer = document.getElementById("playground-output");
             const toggleButton = document.getElementById("playground-toggle");
-            if (!parameter || !value || !urlOutput || !fetchButton || !resultOutput || !statusOutput || !outputContainer || !toggleButton) return;
+            if (!parameter || !value || !urlOutput || !fetchButton || !limitInput || !resultOutput || !statusOutput || !outputContainer || !toggleButton) return;
 
             function getParameterValue() {
                 if (parameter.value === "date" && value.value) {
@@ -709,6 +715,9 @@
                 const params = new URLSearchParams();
                 const currentValue = getParameterValue();
                 if (currentValue) params.set(parameter.value, currentValue);
+                const requestedLimit = Number.parseInt(limitInput.value, 10);
+                const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(requestedLimit, 1), 100) : 50;
+                params.set("limit", String(limit));
                 urlOutput.textContent = endpoint + (params.size ? "?" + params.toString() : "");
             }
 
@@ -734,6 +743,7 @@
                 updatePreview();
             });
             value.addEventListener("input", updatePreview);
+            limitInput.addEventListener("input", updatePreview);
 
             fetchButton.addEventListener("click", async () => {
                 if (!getParameterValue()) {
