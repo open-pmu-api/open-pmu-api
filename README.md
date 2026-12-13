@@ -32,11 +32,12 @@ L'API accepte des requêtes `GET` avec l'un des paramètres suivants :
 | `date`    | Date de la course au format `MM/DD/YYYY` | `10/31/2026`                |
 | `hippo`   | Nom de l'hippodrome                      | `Chantilly`                 |
 | `prix`    | Nom du prix                              | `PRIX DE LA CHAMBRE DU DUC` |
+| `limit`   | Nombre maximal de courses renvoyées (1 à 100, 50 par défaut) | `50` |
 
 ### Par date
 
 ```sh
-GET https://open-pmu-api.vercel.app/api/arrivees?date=10%2F31%2F2026
+GET https://open-pmu-api.vercel.app/api/arrivees?date=10%2F31%2F2026&limit=50
 ```
 
 ### Par hippodrome
@@ -187,6 +188,8 @@ Les champs disponibles peuvent varier selon les informations associées à chaqu
 * les données historiques disponibles pour l'analyse.
 
 ## Limites et disponibilité
+
+L'endpoint renvoie au maximum 50 courses par défaut. Le paramètre `limit` permet de choisir une valeur comprise entre 1 et 100. Au-delà de 100, la valeur est plafonnée à 100. Une valeur absente ou invalide utilise 50.
 
 L'endpoint ne publie actuellement ni limite de débit, ni contrat de pagination, ni garantie de disponibilité.
 
