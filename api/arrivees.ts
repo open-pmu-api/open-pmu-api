@@ -18,15 +18,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
 	try {
 		const { prix, hippo, date } = req.query;
+		const requestedLimit = typeof req.query.limit === 'string' ? Number(req.query.limit) : NaN;
+		const limit = Number.isInteger(requestedLimit) && requestedLimit > 0
+			? Math.min(requestedLimit, 100)
+			: 50;
 
 		let _resp: GetDataResult;
 
 		if (typeof prix === 'string') {
-			_resp = await getData({ prix });
+			_resp = await getData({ prix, limit });
 		} else if (typeof hippo === 'string') {
-			_resp = await getData({ hippo });
+			_resp = await getData({ hippo, limit });
 		} else if (typeof date === 'string') {
-			_resp = await getData({ date });
+			_resp = await getData({ date, limit });
 		} else {
 			_resp = {
 				success: false,
