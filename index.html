@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Open PMU API — API publique de données hippiques</title>
-    <meta name="description" content="API REST gratuite de résultats PMU : consultez les courses hippiques françaises, arrivées, partants, chevaux, jockeys, entraîneurs et cotes par date, hippodrome ou prix.">
+    <title>Historique PMU 2004–2026, résultats et API REST | Open PMU API</title>
+    <meta name="description" content="Consultez l’historique des résultats PMU de 2004 à 2026 avec une API REST publique : arrivées, chevaux, jockeys, entraîneurs et cotes en JSON. Guide pour exploiter les données dans Excel.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Open PMU API">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -13,12 +13,12 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Open PMU API">
-    <meta property="og:title" content="Open PMU API — Résultats et données des courses PMU">
-    <meta property="og:description" content="API REST publique pour consulter les résultats des courses hippiques françaises : arrivées, partants, chevaux, jockeys, entraîneurs et cotes.">
+    <meta property="og:title" content="Historique PMU 2004–2026 : résultats et API REST | Open PMU API">
+    <meta property="og:description" content="Explorez les résultats PMU de 2004 à 2026 via une API REST publique. Données JSON, arrivées, partants, chevaux, jockeys, entraîneurs et cotes.">
     <meta property="og:url" content="https://open-pmu-api.vercel.app/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Open PMU API — Résultats et données des courses PMU">
-    <meta name="twitter:description" content="Consultez les résultats des courses hippiques françaises avec une API REST publique au format JSON.">
+    <meta name="twitter:title" content="Historique PMU 2004–2026 : résultats et API REST | Open PMU API">
+    <meta name="twitter:description" content="Consultez les résultats PMU de 2004 à 2026 avec une API REST publique. Exploitez les données JSON et préparez vos analyses dans Excel.">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -42,9 +42,18 @@
                 "isAccessibleForFree": true,
                 "softwareHelp": "https://open-pmu-api.vercel.app/#docs",
                 "codeRepository": "https://github.com/open-pmu-api/open-pmu-api"
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://open-pmu-api.vercel.app/#faq",
+                "mainEntity": [
+                    {"@type":"Question","name":"Comment consulter l’historique des résultats PMU de 2004 à 2026 ?","acceptedAnswer":{"@type":"Answer","text":"Open PMU API permet de rechercher les résultats historiques disponibles par date, hippodrome ou prix avec une requête GET vers /api/arrivees. La couverture documentée va du 22 janvier 2004 au 31 octobre 2026."}},
+                    {"@type":"Question","name":"Peut-on télécharger l’historique PMU directement en Excel ?","acceptedAnswer":{"@type":"Answer","text":"L’API renvoie des données JSON et le dataset historique est fourni en fichiers JSON, pas directement en XLSX. Ces données peuvent être transformées en CSV ou en fichier Excel avec un outil comme Python et pandas."}},
+                    {"@type":"Question","name":"L’API PMU est-elle gratuite et faut-il une clé API ?","acceptedAnswer":{"@type":"Answer","text":"Les requêtes simples de l’endpoint public sont accessibles sans clé API. Aucune garantie de disponibilité ni limite de débit publiée n’est annoncée."}},
+                    {"@type":"Question","name":"Comment installer l’application Open PMU API ?","acceptedAnswer":{"@type":"Answer","text":"Open PMU API est un service web et une API REST, pas une application Android à installer. Ouvrez le site dans un navigateur ou envoyez une requête HTTP à l’endpoint."}}
+                ]
             }
         ]
-    }
     </script>
     <link rel="icon" href="/favicon.png">
     <link rel="stylesheet" href="/assets/css/style.css">
@@ -655,6 +664,29 @@
                     Produit distinct de l’API publique. Consultez la page de vente pour le détail du contenu,
                     les limites des données et les conditions d’utilisation.
                 </p>
+            </div>
+        </section>
+
+        <section id="historique-excel" class="border-t py-16" style="border-color: var(--border);" aria-labelledby="historique-excel-title">
+            <div class="max-w-3xl">
+                <p class="text-sm font-semibold uppercase tracking-[0.16em]" style="color: var(--primary);">Historique PMU et Excel</p>
+                <h2 id="historique-excel-title" class="mt-3 text-2xl font-semibold sm:text-3xl" style="color: var(--text);">Consulter l’historique PMU et exploiter les données dans Excel</h2>
+                <p class="mt-4 leading-7" style="color: var(--text-secondary);">Vous recherchez un historique PMU à analyser dans Excel ? Open PMU API donne accès aux résultats historiques disponibles du 22 janvier 2004 au 31 octobre 2026. Recherchez une course par date, hippodrome ou prix, puis récupérez les résultats au format JSON.</p>
+                <p class="mt-3 leading-7" style="color: var(--text-secondary);">L’API ne génère pas directement de fichier Excel (.xlsx). Vous pouvez toutefois importer ou convertir les réponses JSON en CSV ou XLSX avec Excel, Power Query ou Python. Pour travailler sur un volume historique plus important, le dataset séparé regroupe les données en fichiers JSON organisés par année, type de course et hippodrome.</p>
+                <a href="#docs" class="mt-5 inline-flex font-semibold" style="color: var(--primary);">Consulter un exemple de requête API</a>
+            </div>
+        </section>
+
+        <section id="faq" class="border-t py-16" style="border-color: var(--border);" aria-labelledby="faq-title">
+            <div class="max-w-3xl">
+                <p class="text-sm font-semibold uppercase tracking-[0.16em]" style="color: var(--primary);">Questions fréquentes</p>
+                <h2 id="faq-title" class="mt-3 text-2xl font-semibold sm:text-3xl" style="color: var(--text);">FAQ — historique PMU et API</h2>
+                <div class="mt-6 space-y-6">
+                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">Comment consulter l’historique des résultats PMU de 2004 à 2026 ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Envoyez une requête GET à /api/arrivees avec une date, un hippodrome ou un prix. La couverture documentée va du 22 janvier 2004 au 31 octobre 2026 ; les résultats dépendent des données disponibles pour chaque course.</p></div>
+                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">Peut-on télécharger l’historique PMU directement en Excel ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Non, l’API renvoie du JSON et le dataset historique est fourni en fichiers JSON, pas directement en XLSX. Vous pouvez convertir ces données en CSV ou Excel avec Excel, Power Query ou Python.</p></div>
+                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">L’API PMU est-elle gratuite et faut-il une clé API ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Les requêtes simples de l’endpoint public sont accessibles sans clé API. Aucune garantie de disponibilité ni limite de débit publiée n’est annoncée.</p></div>
+                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">Comment installer l’application Open PMU API ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Open PMU API est un service web et une API REST, pas une application Android à installer. Ouvrez le site dans un navigateur ou envoyez une requête HTTP à l’endpoint.</p></div>
+                </div>
             </div>
         </section>
 
