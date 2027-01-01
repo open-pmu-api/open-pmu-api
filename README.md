@@ -1,6 +1,6 @@
 # Open PMU API
 
-Open PMU API est une API REST publique permettant d'interroger des résultats structurés de courses hippiques et les données associées.
+Open PMU API est une API PMU REST publique et open source permettant de consulter les résultats et les données historiques de courses hippiques françaises. Les recherches peuvent être effectuées par date, hippodrome ou prix, avec des réponses structurées au format JSON.
 
 **Site web :** https://open-pmu-api.vercel.app/
 
@@ -22,6 +22,10 @@ L'API publique permet de consulter des résultats à l'aide de requêtes ciblée
 Le produit comprend des fichiers JSON organisés par année, type de course et hippodrome, ainsi qu'un fichier README décrivant la structure des données et un exemple de démarrage en Python.
 
 Le dataset téléchargeable est un produit distinct : il n'est pas hébergé dans ce dépôt GitHub et n'est pas distribué directement par l'API publique. Consultez sa page de vente pour les détails, les conditions d'utilisation et les informations sur la couverture des données.
+
+## Exploiter les données avec Excel
+
+L'API et le dataset fournissent les données au format JSON ; aucun fichier `.xlsx` n'est généré directement. Vous pouvez néanmoins convertir les réponses de l'API ou les fichiers du dataset en CSV ou Excel avec Excel (Power Query) ou Python (par exemple avec `pandas`). Cette possibilité permet d'utiliser les historiques PMU pour des tableaux de suivi, des statistiques et des analyses sans intégrer directement l'API à une application.
 
 ## Utiliser l'API
 

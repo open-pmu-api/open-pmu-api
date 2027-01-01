@@ -8,7 +8,7 @@
 	"name": "open-pmu-api",
 	"version": "1.1.0",
 	"type": "module",
-	"description": "Une API REST open source pour consulter les arrivées de courses PMU par date, hippodrome ou prix.",
+	"description": "API PMU REST publique et open source pour consulter les résultats et historiques de courses hippiques.",
 	"dependencies": {
 		"pg": "^8.23.1",
 		"tailwindcss": "^4.3.3",
@@ -24,7 +24,16 @@
 		"type": "git",
 		"url": "git+https://github.com/nanaelie/open-pmu-api.git"
 	},
-	"keywords": [],
+	"keywords": [
+		"pmu",
+		"api-pmu",
+		"open-data-pmu",
+		"historique-pmu",
+		"courses-hippiques",
+		"api-rest",
+		"horse-racing",
+		"json"
+	],
 	"author": "",
 	"license": "MIT",
 	"bugs": {
