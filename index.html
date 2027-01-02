@@ -50,7 +50,11 @@
                     {"@type":"Question","name":"Comment consulter l’historique des résultats PMU de 2004 à 2026 ?","acceptedAnswer":{"@type":"Answer","text":"Open PMU API permet de rechercher les résultats historiques disponibles par date, hippodrome ou prix avec une requête GET vers /api/arrivees. La couverture documentée va du 22 janvier 2004 au 31 octobre 2026."}},
                     {"@type":"Question","name":"Peut-on télécharger l’historique PMU directement en Excel ?","acceptedAnswer":{"@type":"Answer","text":"L’API renvoie des données JSON et le dataset historique est fourni en fichiers JSON, pas directement en XLSX. Ces données peuvent être transformées en CSV ou en fichier Excel avec un outil comme Python et pandas."}},
                     {"@type":"Question","name":"L’API PMU est-elle gratuite et faut-il une clé API ?","acceptedAnswer":{"@type":"Answer","text":"Les requêtes simples de l’endpoint public sont accessibles sans clé API. Aucune garantie de disponibilité ni limite de débit publiée n’est annoncée."}},
-                    {"@type":"Question","name":"Comment installer l’application Open PMU API ?","acceptedAnswer":{"@type":"Answer","text":"Open PMU API est un service web et une API REST, pas une application Android à installer. Ouvrez le site dans un navigateur ou envoyez une requête HTTP à l’endpoint."}}
+                    {"@type":"Question","name":"Comment installer l’application Open PMU API ?","acceptedAnswer":{"@type":"Answer","text":"Open PMU API est un service web et une API REST, pas une application Android à installer. Ouvrez le site dans un navigateur ou envoyez une requête HTTP à l’endpoint."}},
+                    {"@type":"Question","name":"Peut-on récupérer et conserver les résultats historiques ?","acceptedAnswer":{"@type":"Answer","text":"Pour disposer de l’historique complet, notamment pour des analyses ou l’entraînement de modèles d’intelligence artificielle, vous pouvez télécharger le dataset PMU complet au format ZIP, le conserver en local et exploiter les données dans votre propre environnement."}},
+                    {"@type":"Question","name":"Peut-on mettre en place une collecte automatique quotidienne ?","acceptedAnswer":{"@type":"Answer","text":"Pour constituer et conserver un historique local, il est fortement recommandé d’utiliser le dataset complet plutôt que de mettre en place une collecte quotidienne via l’API. Le dataset peut être téléchargé une fois, puis exploité directement en local."}},
+                    {"@type":"Question","name":"Disposez-vous des informations sur tous les chevaux participants à une course ?","acceptedAnswer":{"@type":"Answer","text":"Non. Actuellement, via l’API, seules les informations des 5, 6 ou 7 premiers chevaux à l’arrivée sont disponibles. Les informations des autres partants ne sont pas systématiquement fournies."}},
+                    {"@type":"Question","name":"Quelles sont les conditions de redistribution des données provenant des fournisseurs d’origine ?","acceptedAnswer":{"@type":"Answer","text":"La redistribution des données brutes, sans modification, n’est pas autorisée. Toute redistribution éventuelle doit porter sur des données préalablement modifiées, enrichies ou transformées. Les conditions applicables des fournisseurs d’origine restent à respecter."}}
                 ]
             }
         ]
@@ -683,10 +687,38 @@
                 <p class="text-sm font-semibold uppercase tracking-[0.16em]" style="color: var(--primary);">Questions fréquentes</p>
                 <h2 id="faq-title" class="mt-3 text-2xl font-semibold sm:text-3xl" style="color: var(--text);">FAQ — historique PMU et API</h2>
                 <div class="mt-6 space-y-6">
-                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">Comment consulter l’historique des résultats PMU de 2004 à 2026 ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Envoyez une requête GET à /api/arrivees avec une date, un hippodrome ou un prix. La couverture documentée va du 22 janvier 2004 au 31 octobre 2026 ; les résultats dépendent des données disponibles pour chaque course.</p></div>
-                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">Peut-on télécharger l’historique PMU directement en Excel ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Non, l’API renvoie du JSON et le dataset historique est fourni en fichiers JSON, pas directement en XLSX. Vous pouvez convertir ces données en CSV ou Excel avec Excel, Power Query ou Python.</p></div>
-                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">L’API PMU est-elle gratuite et faut-il une clé API ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Les requêtes simples de l’endpoint public sont accessibles sans clé API. Aucune garantie de disponibilité ni limite de débit publiée n’est annoncée.</p></div>
-                    <div><h3 class="text-lg font-semibold" style="color: var(--text);">Comment installer l’application Open PMU API ?</h3><p class="mt-2 leading-7" style="color: var(--text-secondary);">Open PMU API est un service web et une API REST, pas une application Android à installer. Ouvrez le site dans un navigateur ou envoyez une requête HTTP à l’endpoint.</p></div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">Comment consulter l’historique des résultats PMU de 2004 à 2026 ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">Envoyez une requête GET à /api/arrivees avec une date, un hippodrome ou un prix. La couverture documentée va du 22 janvier 2004 au 31 octobre 2026 ; les résultats dépendent des données disponibles pour chaque course.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">Peut-on télécharger l’historique PMU directement en Excel ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">Non, l’API renvoie du JSON et le dataset historique est fourni en fichiers JSON, pas directement en XLSX. Vous pouvez convertir ces données en CSV ou Excel avec Excel, Power Query ou Python.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">L’API PMU est-elle gratuite et faut-il une clé API ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">Les requêtes simples de l’endpoint public sont accessibles sans clé API. Aucune garantie de disponibilité ni limite de débit publiée n’est annoncée.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">Comment installer l’application Open PMU API ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">Open PMU API est un service web et une API REST, pas une application Android à installer. Ouvrez le site dans un navigateur ou envoyez une requête HTTP à l’endpoint.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">Peut-on récupérer et conserver les résultats historiques ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">Oui. Pour disposer de l’historique complet, notamment pour des analyses ou l’entraînement de modèles d’intelligence artificielle, vous pouvez télécharger le <a href="https://naedev.gumroad.com/l/pmu-dataset" target="_blank" rel="noopener noreferrer" class="font-semibold" style="color: var(--primary);">dataset PMU complet</a> au format ZIP, le conserver en local et exploiter les données dans votre propre environnement.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">Peut-on mettre en place une collecte automatique quotidienne ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">Pour constituer et conserver un historique local, il est fortement recommandé d’utiliser le dataset complet plutôt que de mettre en place une collecte quotidienne via l’API. Le dataset peut être téléchargé une fois, puis exploité directement en local.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">Disposez-vous des informations sur tous les chevaux participants à une course ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">Non. Actuellement, via l’API, seules les informations des 5, 6 ou 7 premiers chevaux à l’arrivée sont disponibles. Les informations des autres partants ne sont pas systématiquement fournies.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold" style="color: var(--text);">Quelles sont les conditions de redistribution des données provenant des fournisseurs d’origine ?</h3>
+                        <p class="mt-2 leading-7" style="color: var(--text-secondary);">La redistribution des données brutes, sans modification, n’est pas autorisée. Toute redistribution éventuelle doit porter sur des données préalablement modifiées, enrichies ou transformées. Les conditions applicables des fournisseurs d’origine restent à respecter.</p>
+                    </div>
                 </div>
             </div>
         </section>
